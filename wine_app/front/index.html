@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classificador de Cultivar de Vinho</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>Classificador de cultivar de vinho</h1>
+      <p>
+        Informe as 13 medidas químicas de uma amostra de vinho e o modelo de
+        Machine Learning (SVM) prevê a qual dos 3 cultivares ela pertence.
+      </p>
+    </header>
+
+    <form id="formulario" novalidate>
+      <div class="grade">
+        {% for name, label, minimo, maximo in features %}
+        <label class="campo">
+          <span>{{ label }}</span>
+          <input type="number" name="{{ name }}" id="{{ name }}" step="any" min="{{ minimo }}" max="{{ maximo }}"
+            required placeholder="{{ minimo|round(1) }} a {{ maximo|round(1) }}">
+          <small class="erro" id="erro-{{ name }}"></small>
+        </label>
+        {% endfor %}
+      </div>
+
+      <div class="acoes">
+        <button type="submit" class="principal">Classificar</button>
+        <button type="button" data-exemplo="1">Exemplo: cultivar 1</button>
+        <button type="button" data-exemplo="2">Exemplo: cultivar 2</button>
+        <button type="button" data-exemplo="3">Exemplo: cultivar 3</button>
+        <button type="reset" id="limpar">Limpar</button>
+      </div>
+    </form>
+
+    <section id="resultado" aria-live="polite" hidden></section>
+
+    <footer>
+      Projeto acadêmico. Dataset Wine (UCI).
+    </footer>
+  </main>
+
+  <script id="exemplos-data" type="application/json">{{ exemplos|tojson }}</script>
+  <script>const EXEMPLOS = JSON.parse(document.getElementById("exemplos-data").textContent);</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

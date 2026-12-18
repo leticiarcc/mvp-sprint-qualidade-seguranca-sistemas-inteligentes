@@ -15,6 +15,9 @@ medidas químicas de um vinho e mostra o cultivar previsto (1, 2 ou 3).
 ## Notebook Colab
 - O notebook com todo o processo (carga, análise, treino, comparação e exportação) é o relatório do projeto: [abrir no Google Colab](https://colab.research.google.com/drive/1wqSUjE0R4trLHPtkHnquje1FKkqscGUx#scrollTo=0ePa6xrEk1Yb).
 
+## Vídeo no Youtube
+- O vídeo com a apresentação e a explicação das estruturas Colab, backend e frontend dessa aplicação pode ser acessado em: [abrir no Youtube](https://youtu.be/ubPzXrDhYzk).
+
 ## Estrutura
 
 ```
